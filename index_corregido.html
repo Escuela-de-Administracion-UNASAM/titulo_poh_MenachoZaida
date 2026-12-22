@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Zaida Menacho Torres">
+<title>Tituladora POH – Tablas y claves</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#f4f6f5;
+ --white:#fff;
+ --line:#dce3e0;
+ --ink:#26332d;
+ --muted:#78847e;
+ --olive:#3f6252;
+ --green:#2d7a5e;
+ --soft:#edf3ef;
+ --purple:#6b5b95;
+ --yellow:#b17a2e;
+ --red:#b94c4c;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--ink);
+ font-family:Inter,Arial,sans-serif;font-size:13px
+}
+.topbar{
+ background:white;border-bottom:1px solid var(--line);
+ padding:13px 25px;display:flex;align-items:center;
+ justify-content:space-between;gap:15px;position:sticky;
+ top:0;z-index:20
+}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{
+ width:39px;height:39px;border-radius:11px;
+ display:grid;place-items:center;background:var(--olive);
+ color:white;font-size:19px
+}
+.brand-title{font-size:18px;font-weight:800;letter-spacing:-.5px}
+.brand-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.layout{
+ max-width:1500px;margin:auto;padding:23px;
+ display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:19px
+}
+.main{min-width:0}
+.project-row{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;margin-bottom:17px
+}
+.project-row h1{font-size:20px;font-weight:800;margin:4px 0}
+.muted{color:var(--muted)}
+.phasebar{
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:5px;background:#e9eeeb;padding:6px;
+ border-radius:12px;margin-bottom:17px
+}
+.phase{
+ border:0;background:transparent;padding:8px 7px;
+ border-radius:9px;color:#65716b;font-size:10px;
+ font-weight:650;display:flex;align-items:center;
+ gap:7px;text-align:left;min-width:0;line-height:1.3
+}
+.phase .num{
+ width:23px;height:23px;min-width:23px;
+ border-radius:7px;background:#dfe7e2;
+ display:grid;place-items:center;font-size:10px
+}
+.phase.active{background:white;color:var(--olive);box-shadow:0 1px 4px #1f292615}
+.phase.active .num{background:var(--olive);color:white}
+.phase.done .num{background:#d9eae0;color:var(--green)}
+.panel,.sidecard{
+ background:white;border:1px solid var(--line);
+ border-radius:14px;padding:20px;margin-bottom:15px
+}
+.panel h2{font-size:16px;font-weight:800;margin:0 0 5px}
+.panel h3{font-size:13px;font-weight:750;margin:17px 0 10px}
+.sub{color:var(--muted);font-size:11px;margin-bottom:17px}
+.form-label{font-size:11px;font-weight:700;color:#52615a;margin-bottom:6px}
+.form-control,.form-select{
+ border:1px solid var(--line);border-radius:8px;
+ font-size:12px;padding:9px 10px
+}
+.form-control:focus,.form-select:focus{
+ border-color:#83a393;box-shadow:0 0 0 .18rem #3f62521c
+}
+.btn{font-size:11px;font-weight:700;border-radius:8px;padding:8px 12px}
+.btn-primary{background:var(--olive);border-color:var(--olive)}
+.btn-primary:hover{background:#314e40;border-color:#314e40}
+.btn-soft{background:var(--soft);color:var(--olive);border:1px solid #dce8e0}
+.pill{
+ display:inline-flex;align-items:center;gap:5px;
+ border-radius:30px;padding:5px 9px;
+ background:var(--soft);color:var(--olive);
+ font-size:10px;font-weight:750
+}
+.step{display:none}
+.step.active{display:block}
+.dynamic-row{
+ border:1px solid var(--line);border-radius:10px;
+ padding:12px;margin:10px 0;background:#fcfdfc
+}
+.dynamic-row .form-control{margin-bottom:7px}
+.right{position:sticky;top:90px;align-self:start}
+.score{font-size:32px;font-weight:800;letter-spacing:-1px}
+.signal{height:7px;background:#e9eeeb;border-radius:8px;overflow:hidden;margin:12px 0}
+.signal span{height:100%;display:block;background:var(--green);width:0;transition:.3s}
+.check{display:flex;gap:8px;margin:11px 0;font-size:11px;color:#52615a}
+.check i{font-size:14px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{font-size:11px!important;margin:0!important}
+th{background:#f2f6f3!important;color:#52615a!important;white-space:nowrap}
+td,th{vertical-align:top;padding:9px!important;border-color:var(--line)!important}
+.notice{
+ border-left:3px solid var(--purple);background:#f5f3f9;
+ padding:11px 13px;border-radius:7px;font-size:11px;color:#544a70
+}
+.alertline{
+ padding:10px 12px;border-radius:8px;
+ background:#fff8ed;color:#835c26;font-size:11px;margin:8px 0
+}
+.empty{
+ border:1px dashed #cbd6d0;border-radius:10px;
+ padding:20px;text-align:center;color:var(--muted);font-size:11px
+}
+.small-btn{border:0;background:transparent;color:var(--muted);padding:3px 6px}
+.small-btn:hover{color:var(--red)}
+.preview{
+ background:white;border:1px solid var(--line);
+ padding:25px;border-radius:10px;min-height:250px;line-height:1.65
+}
+.preview h1{font-size:20px}
+.preview h2{font-size:15px;margin-top:22px}
+.footer{text-align:center;color:var(--muted);font-size:10px;padding:15px}
+.toastbox{position:fixed;right:20px;bottom:20px;z-index:100}
+.toastmsg{
+ background:#24372e;color:white;padding:12px 16px;
+ border-radius:9px;margin-top:7px;box-shadow:0 5px 20px #0002
+}
+.scale{display:flex;gap:7px;flex-wrap:wrap}
+.scale label{
+ border:1px solid var(--line);border-radius:8px;
+ padding:8px 10px;background:white;font-size:10px
+}
+.modelbox{
+ border:1px solid var(--line);border-radius:10px;
+ padding:15px;background:#fbfcfb;overflow:auto
+}
+.modelrow{display:flex;align-items:center;justify-content:center;gap:15px;min-width:480px}
+.modelvar{
+ background:var(--soft);border:2px solid var(--olive);
+ padding:22px 15px;border-radius:12px;text-align:center;
+ min-width:170px;font-weight:750
+}
+.modelvar.purple{background:#f1eff7;border-color:var(--purple)}
+.modelarrow{font-size:27px;color:var(--olive)}
+.footer strong{color:var(--olive)}
+@media(max-width:1000px){
+ .layout{grid-template-columns:1fr}
+ .right{position:static;grid-row:1}
+}
+@media(max-width:650px){
+ .topbar{padding:12px;flex-wrap:wrap}
+ .layout{padding:12px 9px}
+ .phasebar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .panel,.sidecard{padding:14px}
+ .project-row{align-items:flex-start;flex-direction:column}
+}
+@media print{
+ .topbar,.phasebar,.right,.no-print,.project-row,.footer{display:none!important}
+ .layout{display:block;padding:0}
+ .panel{border:0;padding:0}
+ .preview{border:0;padding:0}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <div class="brand">
+  <div class="brand-mark"><i class="bi bi-diagram-3"></i></div>
+  <div>
+   <div class="brand-title">Tituladora POH</div>
+   <div style="font-size:13px;font-weight:700;color:var(--olive)">Tablas y claves</div>
+   <div class="brand-sub">Elaborado por Zaida Menacho Torres</div>
+  </div>
+ </div>
+
+ <div class="d-flex align-items-center gap-2">
+  <select id="projectSelect" class="form-select form-select-sm" style="width:165px"></select>
+  <button class="btn btn-outline-secondary btn-sm" id="newProject">
+   <i class="bi bi-plus-lg"></i> Nuevo
+  </button>
+  <button class="btn btn-primary btn-sm" id="saveBtn">
+   <i class="bi bi-save"></i> Guardar
+  </button>
+ </div>
+</header>
+
+<div class="layout">
+
+<main class="main">
+
+ <div class="project-row">
+  <div>
+   <div class="muted small">ESPACIO DE TRABAJO / INVESTIGACIÓN</div>
+   <h1>Tituladora POH – Tablas y claves</h1>
+   <div class="muted small">Asistente para estructurar investigaciones cuantitativas.</div>
+  </div>
+  <span class="pill"><i class="bi bi-shield-check"></i> Guardado local</span>
+ </div>
+
+ <nav class="phasebar no-print" id="phasebar">
+  <button class="phase active" data-step="0"><span class="num">1</span> Autor metodológico</button>
+  <button class="phase" data-step="1"><span class="num">2</span> Datos</button>
+  <button class="phase" data-step="2"><span class="num">3</span> Título</button>
+  <button class="phase" data-step="3"><span class="num">4</span> Problema, objetivos e hipótesis</button>
+  <button class="phase" data-step="4"><span class="num">5</span> Dimensiones e indicadores</button>
+  <button class="phase" data-step="5"><span class="num">6</span> Operacionalización</button>
+  <button class="phase" data-step="6"><span class="num">7</span> Matriz de consistencia</button>
+  <button class="phase" data-step="7"><span class="num">8</span> Ítems</button>
+  <button class="phase" data-step="8"><span class="num">9</span> Modelo gráfico</button>
+  <button class="phase" data-step="9"><span class="num">10</span> Verificar y exportar</button>
+ </nav>
+
+ <!-- ETAPA 1 -->
+ <section class="step active" id="step0">
+  <div class="panel">
+   <h2>Autor metodológico</h2>
+   <div class="sub">Registra la fuente metodológica que orientará el desarrollo de tu investigación.</div>
+   <div class="row g-3">
+    <div class="col-md-6">
+     <label class="form-label">Autor metodológico</label>
+     <input class="form-control" id="methodAuthor" placeholder="Ej. Hernández-Sampieri y Mendoza">
+    </div>
+    <div class="col-md-6">
+     <label class="form-label">Año de publicación</label>
+     <input class="form-control" id="methodYear" type="number" placeholder="Ej. 2018">
+    </div>
+    <div class="col-12">
+     <label class="form-label">Título de la fuente</label>
+     <input class="form-control" id="methodTitle" placeholder="Título del libro o artículo">
+    </div>
+    <div class="col-md-6">
+     <label class="form-label">Editorial o revista</label>
+     <input class="form-control" id="methodPublisher" placeholder="Editorial o revista">
+    </div>
+    <div class="col-md-3">
+     <label class="form-label">Capítulo o página</label>
+     <input class="form-control" id="methodPage" placeholder="Ej. Cap. 4, p. 85">
+    </div>
+    <div class="col-md-3">
+     <label class="form-label">Enlace de consulta</label>
+     <input class="form-control" id="methodLink" placeholder="https://...">
+    </div>
+   </div>
+   <div class="notice mt-3">
+    <i class="bi bi-info-circle"></i>
+    Registra fuentes reales y verificables. Comprueba los datos bibliográficos antes de utilizarlos en tu investigación.
+   </div>
+  </div>
+ </section>
+
+ <!-- ETAPA 2 -->
+ <section class="step" id="step1">
+  <div class="panel">
+   <h2>Datos generales de la investigación</h2>
+   <div class="sub">Define la información institucional, territorial y metodológica.</div>
+   <div class="row g-3">
+    <div class="col-md-6"><label class="form-label">Autor de la investigación</label><input class="form-control" id="author" value="Zaida Menacho Torres"></div>
+    <div class="col-md-6"><label class="form-label">Asesor</label><input class="form-control" id="advisor"></div>
+    <div class="col-md-6"><label class="form-label">Universidad o institución</label><input class="form-control" id="institution"></div>
+    <div class="col-md-6"><label class="form-label">Escuela profesional</label><input class="form-control" id="school"></div>
+    <div class="col-md-6"><label class="form-label">Organización o empresa</label><input class="form-control" id="organization"></div>
+    <div class="col-md-6"><label class="form-label">Rubro o sector</label><input class="form-control" id="sector"></div>
+    <div class="col-md-6"><label class="form-label">Población</label><input class="form-control" id="population"></div>
+    <div class="col-md-6"><label class="form-label">Lugar</label><input class="form-control" id="place"></div>
+    <div class="col-md-4"><label class="form-label">Año</label><input class="form-control" id="year" type="number" value="2026"></div>
+    <div class="col-md-4">
+     <label class="form-label">Enfoque</label>
+     <select class="form-select" id="approach"><option>Cuantitativo</option><option>Cualitativo</option><option>Mixto</option></select>
+    </div>
+    <div class="col-md-4">
+     <label class="form-label">Tipo de investigación</label>
+     <select class="form-select" id="type"><option>Básica</option><option>Aplicada</option></select>
+    </div>
+   </div>
+  </div>
+
+  <div class="panel">
+   <h2>Diseño metodológico</h2>
+   <div class="sub">Selecciona las características del estudio.</div>
+   <div class="row g-3">
+    <div class="col-md-4"><label class="form-label">Alcance</label><select class="form-select" id="scope"><option>Correlacional</option><option>Explicativo</option><option>Correlacional y explicativo</option></select></div>
+    <div class="col-md-4"><label class="form-label">Diseño</label><select class="form-select" id="design"><option>No experimental</option><option>Experimental</option><option>Cuasiexperimental</option></select></div>
+    <div class="col-md-4"><label class="form-label">Corte</label><select class="form-select" id="cut"><option>Transversal</option><option>Longitudinal</option></select></div>
+    <div class="col-md-6"><label class="form-label">Técnica</label><input class="form-control" id="technique" value="Encuesta"></div>
+    <div class="col-md-6"><label class="form-label">Instrumento</label><input class="form-control" id="instrument" value="Cuestionario"></div>
+    <div class="col-md-6"><label class="form-label">Escala de medición</label><select class="form-select" id="measurement"><option>Ordinal – Likert</option><option>Nominal</option><option>Intervalo</option><option>Razón</option></select></div>
+   </div>
+  </div>
+
+  <div class="panel">
+   <h2>Variables del estudio</h2>
+   <div class="row g-3">
+    <div class="col-md-6"><label class="form-label">Variable 1 (V1)</label><input class="form-control" id="v1" placeholder="Nombre de la primera variable"></div>
+    <div class="col-md-6"><label class="form-label">Variable 2 (V2)</label><input class="form-control" id="v2" placeholder="Nombre de la segunda variable"></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ETAPA 3 -->
+ <section class="step" id="step2">
+  <div class="panel">
+   <h2>Construcción del título</h2>
+   <div class="sub">Genera propuestas utilizando los datos registrados.</div>
+   <label class="form-label">Título de investigación</label>
+   <textarea class="form-control" id="title" rows="3" placeholder="El título aparecerá aquí o puedes redactarlo manualmente."></textarea>
+   <button class="btn btn-primary mt-3" id="generateTitles"><i class="bi bi-stars"></i> Generar propuestas</button>
+   <div id="titleSuggestions" class="mt-3"></div>
+  </div>
+ </section>
+
+ <!-- ETAPA 4 -->
+ <section class="step" id="step3">
+  <div class="panel">
+   <h2>Problema, objetivos e hipótesis</h2>
+   <div class="sub">Establece la relación lógica entre los tres componentes de la investigación.</div>
+   <h3>Problema general</h3>
+   <textarea class="form-control" id="problem" rows="2" placeholder="¿Cuál es el problema general de investigación?"></textarea>
+   <h3>Objetivo general</h3>
+   <textarea class="form-control" id="objective" rows="2" placeholder="Determinar..."></textarea>
+   <h3>Hipótesis general</h3>
+   <textarea class="form-control" id="hypothesis" rows="2" placeholder="Existe relación significativa..."></textarea>
+  </div>
+  <div class="panel">
+   <div class="d-flex justify-content-between align-items-center">
+    <div><h2>Elementos específicos</h2><div class="sub mb-0">Relaciona cada problema con su objetivo e hipótesis.</div></div>
+    <button class="btn btn-soft" id="addPOH"><i class="bi bi-plus-lg"></i> Agregar</button>
+   </div>
+   <div id="pohList"></div>
+  </div>
+ </section>
+
+ <!-- ETAPA 5 -->
+ <section class="step" id="step4">
+  <div class="panel">
+   <h2>Dimensiones e indicadores</h2>
+   <div class="sub">Registra las dimensiones e indicadores de cada variable.</div>
+   <div class="notice mb-3">Separa los indicadores mediante punto y coma. Ejemplo: facilidad de uso; accesibilidad; diseño visual.</div>
+   <div class="d-flex justify-content-between align-items-center">
+    <h3 class="m-0">Estructura de variables</h3>
+    <button class="btn btn-primary" id="addDimension"><i class="bi bi-plus-lg"></i> Agregar dimensión</button>
+   </div>
+   <div id="dimensionList"></div>
+  </div>
+ </section>
+
+ <!-- ETAPA 6 -->
+ <section class="step" id="step5">
+  <div class="panel">
+   <h2>Matriz de operacionalización</h2>
+   <div class="sub">Completa las definiciones conceptuales y operacionales.</div>
+   <div class="row g-3">
+    <div class="col-md-6"><label class="form-label">Definición conceptual V1</label><textarea class="form-control" id="defV1" rows="4"></textarea></div>
+    <div class="col-md-6"><label class="form-label">Definición operacional V1</label><textarea class="form-control" id="opV1" rows="4"></textarea></div>
+    <div class="col-md-6"><label class="form-label">Definición conceptual V2</label><textarea class="form-control" id="defV2" rows="4"></textarea></div>
+    <div class="col-md-6"><label class="form-label">Definición operacional V2</label><textarea class="form-control" id="opV2" rows="4"></textarea></div>
+   </div>
+   <h3>Tabla de operacionalización</h3>
+   <div class="table-wrap mt-2">
+    <table class="table table-bordered" id="opTable">
+     <thead><tr><th>Variable</th><th>Definición operacional</th><th>Dimensión</th><th>Indicadores</th><th>Escala</th></tr></thead>
+     <tbody></tbody>
+    </table>
+   </div>
+  </div>
+ </section>
+
+ <!-- ETAPA 7 -->
+ <section class="step" id="step6">
+  <div class="panel">
+   <h2>Matriz de consistencia</h2>
+   <div class="sub">Visualiza la correspondencia entre problemas, objetivos, hipótesis y metodología.</div>
+   <div class="table-wrap">
+    <table class="table table-bordered" id="consistencyTable">
+     <thead><tr><th>Problemas</th><th>Objetivos</th><th>Hipótesis</th><th>Variables</th><th>Metodología</th></tr></thead>
+     <tbody></tbody>
+    </table>
+   </div>
+   <div class="notice mt-3">La matriz se alimenta de la información registrada en las etapas anteriores. Revisa la correspondencia lógica y metodológica.</div>
+  </div>
+ </section>
+
+ <!-- ETAPA 8 -->
+ <section class="step" id="step7">
+  <div class="panel">
+   <h2>Generador de ítems</h2>
+   <div class="sub">Construye los ítems del cuestionario a partir de los indicadores registrados.</div>
+   <div class="row g-3">
+    <div class="col-md-6">
+     <label class="form-label">Escala Likert</label>
+     <select class="form-select" id="likert">
+      <option value="5">Likert de 1 a 5</option>
+     </select>
+    </div>
+    <div class="col-md-6">
+     <label class="form-label">Anclajes de respuesta</label>
+     <input class="form-control" id="anchors" value="Totalmente en desacuerdo;En desacuerdo;Ni de acuerdo ni en desacuerdo;De acuerdo;Totalmente de acuerdo">
+    </div>
+   </div>
+   <div class="notice mt-3">
+    Los ítems generados son propuestas preliminares. Deben revisarse según el marco teórico y someterse a validación por expertos.
+   </div>
+   <button class="btn btn-primary mt-3" id="generateItems"><i class="bi bi-stars"></i> Generar ítems desde indicadores</button>
+   <div id="items" class="mt-3"></div>
+   <div id="itemAlerts" class="mt-3"></div>
+  </div>
+
+  <div class="panel">
+   <h2>Confidencialidad del cuestionario</h2>
+   <div class="notice">
+    La información proporcionada será utilizada exclusivamente con fines académicos y de investigación. Las respuestas serán tratadas de manera confidencial y anónima.
+   </div>
+   <h3>Vista previa de la escala</h3>
+   <div class="scale">
+    <label>1 · Totalmente en desacuerdo</label>
+    <label>2 · En desacuerdo</label>
+    <label>3 · Ni de acuerdo ni en desacuerdo</label>
+    <label>4 · De acuerdo</label>
+    <label>5 · Totalmente de acuerdo</label>
+   </div>
+  </div>
+ </section>
+
+ <!-- ETAPA 9 -->
+ <section class="step" id="step8">
+  <div class="panel">
+   <h2>Modelo gráfico de investigación</h2>
+   <div class="sub">Representación de la relación entre las variables.</div>
+   <div class="modelbox">
+    <div class="modelrow">
+     <div class="modelvar">
+      <div class="pill">VARIABLE 1</div>
+      <div id="modelV1" class="mt-2">Variable 1</div>
+     </div>
+     <div class="modelarrow"><i class="bi bi-arrow-right"></i></div>
+     <div class="modelvar purple">
+      <div class="pill">VARIABLE 2</div>
+      <div id="modelV2" class="mt-2">Variable 2</div>
+     </div>
+    </div>
+   </div>
+   <h3>Descripción del modelo</h3>
+   <textarea class="form-control" id="modelDescription" rows="3" placeholder="Describe la relación teórica entre las variables."></textarea>
+   <div class="notice mt-3">La flecha representa la relación planteada en el modelo. Su interpretación debe sustentarse en el marco teórico y el diseño de investigación.</div>
+  </div>
+ </section>
+
+ <!-- ETAPA 10 -->
+ <section class="step" id="step9">
+  <div class="panel">
+   <h2>Verificación del proyecto</h2>
+   <div class="sub">Revisa el estado de los componentes registrados.</div>
+   <div id="validationList"></div>
+   <div class="notice mt-3">El porcentaje mide el llenado de los campos. No representa una validación científica ni garantiza la coherencia metodológica.</div>
+  </div>
+
+  <div class="panel">
+   <h2>Vista previa del documento</h2>
+   <div class="sub">Revisa el contenido antes de exportarlo.</div>
+   <button class="btn btn-soft mb-3" id="refreshPreview"><i class="bi bi-arrow-clockwise"></i> Actualizar vista previa</button>
+   <div class="preview" id="reportPreview">
+    <div class="empty">Presiona actualizar vista previa para generar el documento.</div>
+   </div>
+  </div>
+
+  <div class="panel">
+   <h2>Exportar investigación</h2>
+   <div class="sub">Descarga el proyecto en distintos formatos.</div>
+   <div class="d-flex gap-2 flex-wrap">
+    <button class="btn btn-primary" id="wordBtn"><i class="bi bi-file-earmark-word"></i> Exportar Word</button>
+    <button class="btn btn-soft" id="csvBtn"><i class="bi bi-filetype-csv"></i> Exportar CSV</button>
+    <button class="btn btn-soft" id="pdfBtn"><i class="bi bi-file-pdf"></i> Imprimir / PDF</button>
+    <button class="btn btn-soft" id="jsonBtn"><i class="bi bi-download"></i> Respaldo JSON</button>
+    <label class="btn btn-outline-secondary mb-0">
+     <i class="bi bi-upload"></i> Importar JSON
+     <input type="file" id="importJson" accept=".json" hidden>
+    </label>
+   </div>
+  </div>
+ </section>
+
+ <div class="d-flex justify-content-between align-items-center no-print mb-3">
+  <button class="btn btn-outline-secondary" id="prevBtn"><i class="bi bi-arrow-left"></i> Anterior</button>
+  <span class="muted small" id="stepLabel">Etapa 1 de 10</span>
+  <button class="btn btn-primary" id="nextBtn">Siguiente <i class="bi bi-arrow-right"></i></button>
+ </div>
+
+ <div class="footer">
+  Tituladora POH – Tablas y claves · <strong>Elaborado por Zaida Menacho Torres</strong>
+ </div>
+
+</main>
+
+<!-- PANEL LATERAL -->
+<aside class="right">
+ <div class="sidecard">
+  <div class="d-flex justify-content-between align-items-center">
+   <span class="muted small fw-bold">AVANCE DEL PROYECTO</span>
+   <i class="bi bi-graph-up-arrow" style="color:var(--olive)"></i>
+  </div>
+  <div class="score mt-2" id="score">0%</div>
+  <div class="signal"><span id="scoreBar"></span></div>
+  <span class="pill" id="status">Incompleto</span>
+  <p class="muted small mt-3 mb-0" id="scoreText">Completa los datos de tu investigación.</p>
+ </div>
+
+ <div class="sidecard">
+  <h3 class="fw-bold" style="font-size:13px">Lista de verificación</h3>
+  <div id="sideChecks"></div>
+ </div>
+
+ <div class="sidecard">
+  <h3 class="fw-bold" style="font-size:13px">Accesos rápidos</h3>
+  <button class="btn btn-soft w-100 mb-2" onclick="go(2)">Título</button>
+  <button class="btn btn-soft w-100 mb-2" onclick="go(6)">Matriz de consistencia</button>
+  <button class="btn btn-soft w-100" onclick="go(9)">Verificar y exportar</button>
+ </div>
+</aside>
+
+</div>
+
+<div class="toastbox" id="toastbox"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fields=[
+'methodAuthor','methodYear','methodTitle','methodPublisher','methodPage','methodLink',
+'author','advisor','institution','school','organization','sector','population','place',
+'year','approach','type','scope','design','cut','technique','instrument','measurement',
+'v1','v2','title','problem','objective','hypothesis','defV1','opV1','defV2','opV2',
+'likert','anchors','modelDescription'
+];
+
+let currentStep=0;
+let dimensions=[];
+let poh=[];
+let items=[];
+let projectId='principal';
+
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=id=>$(id)?.value?.trim()||'';
+
+function toast(message){
+ const box=document.createElement('div');
+ box.className='toastmsg';
+ box.textContent=message;
+ $('toastbox').appendChild(box);
+ setTimeout(()=>box.remove(),2800);
+}
+
+function go(n){
+ currentStep=Math.max(0,Math.min(9,n));
+ document.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('active',i===currentStep));
+ document.querySelectorAll('.phase').forEach((b,i)=>{
+  b.classList.toggle('active',i===currentStep);
+  b.classList.toggle('done',isStepComplete(i));
+ });
+ $('stepLabel').textContent=`Etapa ${currentStep+1} de 10`;
+ $('prevBtn').disabled=currentStep===0;
+ $('nextBtn').innerHTML=currentStep===9?'Finalizado <i class="bi bi-check-lg"></i>':'Siguiente <i class="bi bi-arrow-right"></i>';
+ if(currentStep===5)renderOpTable();
+ if(currentStep===6)renderConsistency();
+ if(currentStep===8)renderModel();
+ if(currentStep===9)refreshPreview();
+ updateAll();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.querySelectorAll('.phase').forEach(b=>b.onclick=()=>go(+b.dataset.step));
+$('prevBtn').onclick=()=>go(currentStep-1);
+$('nextBtn').onclick=()=>currentStep===9?toast('Has llegado al final del asistente.'):go(currentStep+1);
+
+function isStepComplete(i){
+ const c=checks();
+ return c.length>0 && (
+  i===0?!!val('methodAuthor'):
+  i===1?!!(val('author')&&val('v1')&&val('v2')):
+  i===2?!!val('title'):
+  i===3?!!(val('problem')&&val('objective')&&val('hypothesis')):
+  i===4?dimensions.length>0:
+  i===5?!!(val('opV1')&&val('opV2')):
+  i===6?!!(val('problem')&&val('objective')&&val('hypothesis')):
+  i===7?items.length>0:
+  i===8?!!(val('v1')&&val('v2')):
+  i===9?c.every(x=>x.ok):false
+ );
+}
+
+/* DATOS DINÁMICOS */
+
+function addPOH(data={}){
+ poh.push({problem:data.problem||'',objective:data.objective||'',hypothesis:data.hypothesis||''});
+ renderPOH();
+ persist();
+}
+function renderPOH(){
+ $('pohList').innerHTML=poh.map((p,i)=>`
+ <div class="dynamic-row">
+  <div class="d-flex justify-content-between mb-2">
+   <span class="pill">Elemento específico ${i+1}</span>
+   <button class="small-btn" onclick="removePOH(${i})"><i class="bi bi-trash"></i></button>
+  </div>
+  <label class="form-label">Problema específico</label>
+  <textarea class="form-control" rows="2" data-poh="problem" data-i="${i}">${escapeHTML(p.problem)}</textarea>
+  <label class="form-label">Objetivo específico</label>
+  <textarea class="form-control" rows="2" data-poh="objective" data-i="${i}">${escapeHTML(p.objective)}</textarea>
+  <label class="form-label">Hipótesis específica</label>
+  <textarea class="form-control" rows="2" data-poh="hypothesis" data-i="${i}">${escapeHTML(p.hypothesis)}</textarea>
+ </div>`).join('');
+ document.querySelectorAll('[data-poh]').forEach(el=>el.oninput=()=>{
+  poh[+el.dataset.i][el.dataset.poh]=el.value;
+  updateAll();
+ });
+}
+function removePOH(i){poh.splice(i,1);renderPOH();updateAll()}
+$('addPOH').onclick=()=>addPOH();
+
+function addDimension(data={}){
+ dimensions.push({
+  variable:data.variable||'V1',
+  name:data.name||'',
+  indicators:data.indicators||''
+ });
+ renderDimensions();
+ persist();
+}
+function renderDimensions(){
+ $('dimensionList').innerHTML=dimensions.map((d,i)=>`
+ <div class="dynamic-row">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+   <span class="pill">Dimensión ${i+1}</span>
+   <button class="small-btn" onclick="removeDimension(${i})"><i class="bi bi-trash"></i></button>
+  </div>
+  <div class="row g-2">
+   <div class="col-md-4">
+    <label class="form-label">Variable</label>
+    <select class="form-select" data-dim="variable" data-i="${i}">
+     <option value="V1" ${d.variable==='V1'?'selected':''}>Variable 1 – ${escapeHTML(val('v1')||'V1')}</option>
+     <option value="V2" ${d.variable==='V2'?'selected':''}>Variable 2 – ${escapeHTML(val('v2')||'V2')}</option>
+    </select>
+   </div>
+   <div class="col-md-8">
+    <label class="form-label">Nombre de la dimensión</label>
+    <input class="form-control" data-dim="name" data-i="${i}" value="${escapeHTML(d.name)}" placeholder="Nombre de la dimensión">
+   </div>
+   <div class="col-12">
+    <label class="form-label">Indicadores (separados por punto y coma)</label>
+    <textarea class="form-control" rows="2" data-dim="indicators" data-i="${i}" placeholder="Indicador 1; Indicador 2; Indicador 3">${escapeHTML(d.indicators)}</textarea>
+   </div>
+  </div>
+ </div>`).join('');
+ document.querySelectorAll('[data-dim]').forEach(el=>el.oninput=()=>{
+  dimensions[+el.dataset.i][el.dataset.dim]=el.value;
+  updateAll();
+ });
+}
+function removeDimension(i){dimensions.splice(i,1);renderDimensions();renderItems();updateAll()}
+$('addDimension').onclick=()=>addDimension();
+
+function getIndicators(d){
+ return (d.indicators||'').split(';').map(x=>x.trim()).filter(Boolean);
+}
+
+/* GENERADOR DE TÍTULOS */
+
+function titleVariants(){
+ const v1=val('v1')||'Variable 1';
+ const v2=val('v2')||'Variable 2';
+ const org=val('organization');
+ const pop=val('population')||'consumidores';
+ const place=val('place')||'lugar de estudio';
+ const year=val('year')||new Date().getFullYear();
+ const scope=val('scope')||'Correlacional';
+ const context=org?` en ${org}`:'';
+ const proposals=[
+  `Relación entre ${v1} y ${v2}${context}, ${place}, ${year}`,
+  `Influencia de ${v1} en ${v2}${context}, ${place}, ${year}`,
+  `${v1} y ${v2} en ${pop}${context}, ${place}, ${year}`
+ ];
+ $('titleSuggestions').innerHTML=proposals.map((t,i)=>`
+  <div class="dynamic-row d-flex justify-content-between align-items-center gap-2">
+   <div><span class="pill">Propuesta ${i+1}</span><div class="mt-2">${escapeHTML(t)}</div></div>
+   <button class="btn btn-outline-secondary btn-sm" onclick="useTitle(${i})">Usar</button>
+  </div>`).join('');
+ window.titleProposals=proposals;
+}
+function useTitle(i){
+ $('title').value=window.titleProposals[i];
+ updateAll();
+ toast('Título seleccionado.');
+}
+$('generateTitles').onclick=titleVariants;
+
+/* OPERACIONALIZACIÓN */
+
+function renderOpTable(){
+ const rows=dimensions.map(d=>`
+ <tr>
+  <td>${escapeHTML(d.variable==='V1'?val('v1'):val('v2'))}</td>
+  <td>${escapeHTML(d.variable==='V1'?val('opV1'):val('opV2'))}</td>
+  <td>${escapeHTML(d.name)}</td>
+  <td>${escapeHTML(getIndicators(d).join(', '))}</td>
+  <td>${escapeHTML(val('measurement')||'Ordinal – Likert')}</td>
+ </tr>`).join('');
+ $('opTable').querySelector('tbody').innerHTML=rows||'<tr><td colspan="5" class="text-center muted">Registra dimensiones e indicadores para generar la tabla.</td></tr>';
+}
+
+/* MATRIZ DE CONSISTENCIA */
+
+function renderConsistency(){
+ const method=`${val('approach')}; ${val('scope')}; ${val('design')}; ${val('cut')}; ${val('technique')}; ${val('instrument')}`;
+ const variables=`${val('v1')} / ${val('v2')}`;
+ let rows=`
+ <tr>
+  <td>${escapeHTML(val('problem'))}</td>
+  <td>${escapeHTML(val('objective'))}</td>
+  <td>${escapeHTML(val('hypothesis'))}</td>
+  <td>${escapeHTML(variables)}</td>
+  <td>${escapeHTML(method)}</td>
+ </tr>`;
+ poh.forEach(p=>{
+  rows+=`<tr>
+   <td>${escapeHTML(p.problem)}</td>
+   <td>${escapeHTML(p.objective)}</td>
+   <td>${escapeHTML(p.hypothesis)}</td>
+   <td>${escapeHTML(variables)}</td>
+   <td>${escapeHTML(method)}</td>
+  </tr>`;
+ });
+ $('consistencyTable').querySelector('tbody').innerHTML=rows;
+}
+
+/* MODELO GRÁFICO */
+
+function renderModel(){
+ $('modelV1').textContent=val('v1')||'Variable 1';
+ $('modelV2').textContent=val('v2')||'Variable 2';
+}
+
+/* ÍTEMS */
+
+function generateItems(){
+ items=[];
+ dimensions.forEach(d=>{
+  getIndicators(d).forEach(ind=>{
+   items.push({
+    variable:d.variable,
+    dimension:d.name,
+    indicator:ind,
+    text:`${ind.charAt(0).toUpperCase()+ind.slice(1)} se presenta de manera adecuada.`
+   });
+  });
+ });
+ renderItems();
+ updateAll();
+ toast(items.length?'Ítems preliminares generados.':'Primero registra dimensiones e indicadores.');
+}
+$('generateItems').onclick=generateItems;
+
+function renderItems(){
+ $('items').innerHTML=items.length?items.map((it,i)=>`
+ <div class="dynamic-row">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+   <span class="pill">${escapeHTML(it.variable)} · ${escapeHTML(it.dimension)}</span>
+   <button class="small-btn" onclick="removeItem(${i})"><i class="bi bi-trash"></i></button>
+  </div>
+  <div class="muted small mb-2">Indicador: ${escapeHTML(it.indicator)}</div>
+  <label class="form-label">Ítem ${i+1}</label>
+  <textarea class="form-control" rows="2" data-item="${i}">${escapeHTML(it.text)}</textarea>
+  <div class="muted small mt-2">Escala de respuesta: 1 a 5</div>
+  <div class="itemWarning small mt-2" id="warning${i}"></div>
+ </div>`).join(''):'<div class="empty">Todavía no hay ítems. Puedes generarlos desde los indicadores o agregarlos manualmente.</div>';
+
+ document.querySelectorAll('[data-item]').forEach(el=>el.oninput=()=>{
+  items[+el.dataset.item].text=el.value;
+  checkItems();
+  persist();
+ });
+ checkItems();
+}
+function removeItem(i){items.splice(i,1);renderItems();updateAll()}
+function checkItems(){
+ let alerts=[];
+ items.forEach((it,i)=>{
+  let warning=[];
+  if(!it.text.trim())warning.push('Ítem vacío');
+  if(it.text.length>180)warning.push('Enunciado demasiado extenso');
+  if(/\b(obviamente|siempre|excelente|sin duda)\b/i.test(it.text))warning.push('Posible expresión inductiva');
+  if((it.text.match(/\?/g)||[]).length>1)warning.push('Posible pregunta doble');
+  if($('warning'+i)){
+   $('warning'+i).textContent=warning.length?'Revisar: '+warning.join(' · '):'Sin alertas automáticas detectadas.';
+   $('warning'+i).style.color=warning.length?'#b17a2e':'#2d7a5e';
+  }
+  warning.forEach(w=>alerts.push(`Ítem ${i+1}: ${w}`));
+ });
+ $('itemAlerts').innerHTML=alerts.length?alerts.map(a=>`<div class="alertline">${escapeHTML(a)}</div>`).join(''):'<div class="notice">Revisa los ítems con tu asesor y somételos a validación por expertos.</div>';
+}
+
+/* VALIDACIÓN */
+
+function checks(){
+ const hasVariables=!!(val('v1')&&val('v2'));
+ const hasTitle=!!val('title');
+ const hasPOH=!!(val('problem')&&val('objective')&&val('hypothesis'));
+ const hasDims=dimensions.length>0;
+ const hasIndicators=dimensions.some(d=>getIndicators(d).length>0);
+ const hasOps=!!(val('opV1')&&val('opV2'));
+ const hasItems=items.length>0;
+ const hasData=!!(val('author')&&val('population')&&val('place')&&val('year'));
+ return [
+  {label:'Autor metodológico registrado',ok:!!val('methodAuthor')},
+  {label:'Datos generales completos',ok:hasData},
+  {label:'Título de investigación',ok:hasTitle},
+  {label:'Problema, objetivo e hipótesis general',ok:hasPOH},
+  {label:'Variables V1 y V2 definidas',ok:hasVariables},
+  {label:'Dimensiones registradas',ok:hasDims},
+  {label:'Indicadores registrados',ok:hasIndicators},
+  {label:'Definiciones operacionales',ok:hasOps},
+  {label:'Ítems del instrumento',ok:hasItems}
+ ];
+}
+function updateAll(){
+ renderModel();
+ renderOpTable();
+ renderConsistency();
+ const c=checks();
+ const score=Math.round(c.filter(x=>x.ok).length/c.length*100);
+ $('score').textContent=score+'%';
+ $('scoreBar').style.width=score+'%';
+ const status=score>=85?'Avanzado':score>=50?'En revisión':'Incompleto';
+ $('status').textContent=status;
+ $('scoreText').textContent=score>=85?'La mayoría de los componentes están registrados. Revisa la calidad metodológica.':'Completa los campos pendientes de tu investigación.';
+ $('sideChecks').innerHTML=c.map(x=>`
+ <div class="check"><i class="bi ${x.ok?'bi-check-circle-fill':'bi-circle'}" style="color:${x.ok?'var(--green)':'#aab5af'}"></i>${escapeHTML(x.label)}</div>`).join('');
+ $('validationList').innerHTML=c.map(x=>`
+ <div class="check"><i class="bi ${x.ok?'bi-check-circle-fill':'bi-exclamation-circle'}" style="color:${x.ok?'var(--green)':'var(--yellow)'}"></i>${escapeHTML(x.label)}<span class="ms-auto">${x.ok?'Completo':'Pendiente'}</span></div>`).join('');
+ document.querySelectorAll('.phase').forEach((b,i)=>{
+  b.classList.toggle('done',isStepComplete(i));
+ });
+ persist(true);
+}
+
+/* DOCUMENTO Y EXPORTACIONES */
+
+function reportHTML(){
+ const dims=dimensions.map(d=>`
+ <tr><td>${escapeHTML(d.variable==='V1'?val('v1'):val('v2'))}</td>
+ <td>${escapeHTML(d.name)}</td><td>${escapeHTML(getIndicators(d).join('; '))}</td></tr>`).join('');
+ const specifics=poh.map(p=>`
+ <tr><td>${escapeHTML(p.problem)}</td><td>${escapeHTML(p.objective)}</td><td>${escapeHTML(p.hypothesis)}</td></tr>`).join('');
+ const questionItems=items.map(it=>`<li><b>${escapeHTML(it.dimension)} – ${escapeHTML(it.indicator)}:</b> ${escapeHTML(it.text)}</li>`).join('');
+ return `
+ <div style="text-align:center;margin:20px 0 40px">
+  <h2>${escapeHTML(val('institution'))}</h2>
+  <p>${escapeHTML(val('school'))}</p>
+  <h1 style="margin:35px 0">${escapeHTML(val('title')||'Título pendiente')}</h1>
+  <p>Proyecto de investigación</p>
+  <p>Autor: ${escapeHTML(val('author'))}<br>Asesor: ${escapeHTML(val('advisor'))}<br>${escapeHTML(val('place'))} – ${escapeHTML(val('year'))}</p>
+ </div>
+ <h2>1. Autor metodológico</h2>
+ <p>${escapeHTML(val('methodAuthor'))} (${escapeHTML(val('methodYear'))}). ${escapeHTML(val('methodTitle'))}. ${escapeHTML(val('methodPublisher'))}. ${escapeHTML(val('methodPage'))}</p>
+ <h2>2. Datos generales</h2>
+ <p><b>Organización:</b> ${escapeHTML(val('organization'))}<br><b>Sector:</b> ${escapeHTML(val('sector'))}<br><b>Población:</b> ${escapeHTML(val('population'))}<br><b>V1:</b> ${escapeHTML(val('v1'))}<br><b>V2:</b> ${escapeHTML(val('v2'))}</p>
+ <p><b>Enfoque:</b> ${escapeHTML(val('approach'))}<br><b>Tipo:</b> ${escapeHTML(val('type'))}<br><b>Alcance:</b> ${escapeHTML(val('scope'))}<br><b>Diseño:</b> ${escapeHTML(val('design'))}<br><b>Corte:</b> ${escapeHTML(val('cut'))}<br><b>Técnica:</b> ${escapeHTML(val('technique'))}<br><b>Instrumento:</b> ${escapeHTML(val('instrument'))}</p>
+ <h2>3. Planteamiento del problema</h2>
+ <p><b>Problema general:</b> ${escapeHTML(val('problem'))}<br><b>Objetivo general:</b> ${escapeHTML(val('objective'))}<br><b>Hipótesis general:</b> ${escapeHTML(val('hypothesis'))}</p>
+ <table border="1" cellpadding="6" cellspacing="0" width="100%"><tr><th>Problemas específicos</th><th>Objetivos específicos</th><th>Hipótesis específicas</th></tr>${specifics}</table>
+ <h2>4. Operacionalización</h2>
+ <p><b>Definición conceptual V1:</b> ${escapeHTML(val('defV1'))}<br><b>Definición operacional V1:</b> ${escapeHTML(val('opV1'))}<br><b>Definición conceptual V2:</b> ${escapeHTML(val('defV2'))}<br><b>Definición operacional V2:</b> ${escapeHTML(val('opV2'))}</p>
+ <table border="1" cellpadding="6" cellspacing="0" width="100%"><tr><th>Variable</th><th>Dimensión</th><th>Indicadores</th></tr>${dims}</table>
+ <h2>5. Instrumento</h2>
+ <p>Escala Likert: ${escapeHTML(val('anchors'))}</p><ol>${questionItems}</ol>
+ <h2>6. Modelo gráfico</h2>
+ <p>${escapeHTML(val('v1'))} → ${escapeHTML(val('v2'))}</p>
+ <p>${escapeHTML(val('modelDescription'))}</p>
+ <p style="margin-top:35px;font-size:11px;color:#666">Documento de trabajo académico. Sujeto a revisión y validación metodológica.</p>
+ `;
+}
+function refreshPreview(){
+ $('reportPreview').innerHTML=reportHTML();
+}
+$('refreshPreview').onclick=refreshPreview;
+
+function downloadFile(name,content,type){
+ const blob=new Blob([content],{type});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download=name;a.click();
+ URL.revokeObjectURL(url);
+}
+$('wordBtn').onclick=()=>{
+ const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>${reportHTML()}</body></html>`;
+ downloadFile('Tituladora_POH.doc',html,'application/msword');
+ toast('Documento Word generado.');
+};
+$('pdfBtn').onclick=()=>{
+ refreshPreview();
+ window.print();
+};
+$('csvBtn').onclick=()=>{
+ const rows=[['Variable','Dimensión','Indicadores']];
+ dimensions.forEach(d=>rows.push([
+  d.variable==='V1'?val('v1'):val('v2'),
+  d.name,
+  getIndicators(d).join('; ')
+ ]));
+ const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+ downloadFile('Operacionalizacion_POH.csv','\uFEFF'+csv,'text/csv;charset=utf-8');
+};
+$('jsonBtn').onclick=()=>{
+ downloadFile('Tituladora_POH_respaldo.json',JSON.stringify(snapshot(),null,2),'application/json');
+ toast('Respaldo descargado.');
+};
+
+/* GUARDADO Y PROYECTOS */
+
+function snapshot(){
+ const data={};
+ fields.forEach(id=>data[id]=($(id)?.value)||'');
+ data.dimensions=dimensions;
+ data.poh=poh;
+ data.items=items;
+ data.step=currentStep;
+ return data;
+}
+function applySnapshot(data){
+ fields.forEach(id=>{if($(id)&&data[id]!==undefined)$(id).value=data[id]});
+ dimensions=data.dimensions||[];
+ poh=data.poh||[];
+ items=data.items||[];
+ renderDimensions();
+ renderPOH();
+ renderItems();
+ go(data.step||0);
+ updateAll();
+}
+function persist(silent=false){
+ try{
+  localStorage.setItem('poh_'+projectId,JSON.stringify(snapshot()));
+  if(!silent)toast('Proyecto guardado correctamente.');
+ }catch(e){
+  if(!silent)toast('No fue posible guardar en este navegador.');
+ }
+}
+function loadProject(id){
+ projectId=id;
+ const raw=localStorage.getItem('poh_'+id);
+ if(raw){
+  try{applySnapshot(JSON.parse(raw));}
+  catch(e){toast('No se pudo recuperar el proyecto.');}
+ }else{
+  applySnapshot({});
+ }
+}
+function updateProjectSelect(){
+ const keys=Object.keys(localStorage).filter(k=>k.startsWith('poh_'));
+ $('projectSelect').innerHTML=keys.map(k=>`<option value="${escapeHTML(k.slice(4))}">${escapeHTML(k.slice(4))}</option>`).join('');
+ if(!keys.length)$('projectSelect').innerHTML='<option value="principal">Proyecto principal</option>';
+ $('projectSelect').value=projectId;
+}
+$('saveBtn').onclick=()=>persist();
+$('projectSelect').onchange=()=>loadProject($('projectSelect').value);
+$('newProject').onclick=()=>{
+ const name=prompt('Nombre del nuevo proyecto:');
+ if(!name)return;
+ projectId=name.trim().replace(/[^\wáéíóúÁÉÍÓÚñÑ -]/g,'').slice(0,50)||'Proyecto nuevo';
+ applySnapshot({});
+ persist(true);
+ updateProjectSelect();
+ toast('Nuevo proyecto creado.');
+};
+$('importJson').onchange=async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  applySnapshot(data);
+  persist(true);
+  toast('Proyecto importado correctamente.');
+ }catch(err){toast('El archivo JSON no es válido.');}
+ e.target.value='';
+};
+
+/* ACTUALIZACIÓN AUTOMÁTICA */
+
+fields.forEach(id=>{
+ const el=$(id);
+ if(el){
+  el.addEventListener('input',()=>updateAll());
+  el.addEventListener('change',()=>updateAll());
+ }
+});
+
+document.addEventListener('input',e=>{
+ if(e.target.matches('[data-dim],[data-poh],[data-item]'))updateAll();
+});
+
+/* INICIO */
+
+updateProjectSelect();
+if(localStorage.getItem('poh_principal')){
+ loadProject('principal');
+}else{
+ projectId='principal';
+ updateAll();
+}
+go(0);
+</script>
+
+</body>
+</html>
